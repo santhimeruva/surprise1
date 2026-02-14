@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>To my senior❤️</title>
+  <style>
+    body {
+      background-color: white;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      min-height: 100vh;
+      margin: 0;
+      overflow: hidden; /* prevents scrollbars if hearts go outside */
+      position: relative;
+    }
+
+    h1 {
+      margin-top: 40px;
+      z-index: 10;
+      position: relative;
+    }
+
+    p {
+      margin-bottom: 20px;
+      z-index: 10;
+      position: relative;
+    }
+
+    button {
+      padding: 12px 24px;
+      font-size: 16px;
+      background-color: red;
+      color: black;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      position: relative;
+      z-index: 10; /* keep button above hearts */
+    }
+
+    button:hover {
+      background-color: darkred;
+    }
+
+    .heart {
+      position: absolute;
+      font-size: 24px;
+      color: red; /* red heart symbol */
+      opacity: 0.7;
+      pointer-events: none; /* hearts don’t block button clicks */
+    }
+  </style>
+</head>
+<body>
+  <h1>" WILL YOU MARRY ME SENIOR 💍❤️"</h1>
+  <p></p>
+
+  <!-- Only one button -->
+  <button onclick="yes()">YES🥰</button>
+
+  <p>dont search for "NO" option there is one and only option "yes" my dear love of my life. </p>
+  <p>you need to click yes dear</p>
+
+  <script>
+    function yes() {
+      window.location.href = "last.html"; // goes to next page
+    }
+
+    // Generate random hearts across the page
+    function createHearts(count) {
+      for (let i = 0; i < count; i++) {
+        const heart = document.createElement("div");
+        heart.className = "heart";
+        heart.textContent = "❤"; // red heart symbol
+
+        // Random position
+        heart.style.left = Math.random() * window.innerWidth + "px";
+        heart.style.top = Math.random() * window.innerHeight + "px";
+
+        // Random size
+        heart.style.fontSize = (16 + Math.random() * 40) + "px";
+
+        document.body.appendChild(heart);
+      }
+    }
+
+    // Create 100 hearts
+    createHearts(100);
+  </script>
+</body>
+</html>

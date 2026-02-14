@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>To my senior❤️</title>
+  <style>
+    body {
+      background: linear-gradient(45deg, red, orange, yellow, green, blue, indigo, violet);
+      font-family: Arial, sans-serif;
+      text-align: center;
+      min-height: 100vh;
+      margin: 0;
+      position: relative;
+    }
+
+    button {
+      padding: 12px 24px;
+      font-size: 16px;
+      background-color: red;
+      color: black;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      position: absolute;
+    }
+
+    button:hover {
+      background-color: darkred;
+    }
+
+    #yesBtn {
+      top: 50%;
+      left: 40%;
+    }
+
+    #noBtn {
+      top: 50%;
+      left: 55%;
+    }
+  </style>
+</head>
+<body>
+  <h1>Happy valentinesday ❤️MR. T. MUNI CHANDHRA❤️</h1>
+  <H3> can you be my valentaine for life time .</H3>
+
+  <button id="yesBtn" onclick="goYes()">Yes</button>
+  <button id="noBtn" onclick="goNo()">No</button>
+
+  <script>
+    let noClickCount = 0;
+
+    // List of phrases for the No button
+    const phrases = [
+      "Sure",
+      "Once more",
+      "Try again",
+      "Really?",
+      "Not yet",
+      "Keep going",
+      "Still no",
+      "Think again",
+      "Almost",
+      "Last chance"
+    ];
+
+    function goYes() {
+      window.location.href = "yesPage.html"; // page with content + photo
+    }
+
+    function goNo() {
+      noClickCount++;
+
+      const noBtn = document.getElementById("noBtn");
+
+      // Random position
+      const x = Math.floor(Math.random() * 80); // % left
+      const y = Math.floor(Math.random() * 80); // % top
+      noBtn.style.left = x + "%";
+      noBtn.style.top = y + "%";
+
+      // Change button text from phrases list
+      if (noClickCount <= phrases.length) {
+        noBtn.textContent = phrases[noClickCount - 1];
+      } else {
+        noBtn.textContent = "No (" + noClickCount + ")";
+      }
+
+      // After 10 clicks, go to another page
+      if (noClickCount >= 10) {
+        window.location.href = "noPage.html"; // page with one line text
+      }
+    }
+  </script>
+</body>
+</html>

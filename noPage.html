@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>No Page</title>
+  <style>
+    body {
+      background-color: #ffe6e6;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      min-height: 100vh;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    h1 {
+      margin-bottom: 20px;
+    }
+
+    button {
+      padding: 12px 24px;
+      font-size: 16px;
+      background-color: red;
+      color: black;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: darkred;
+    }
+    .broken-heart {
+      position: absolute;
+      font-size: 24px;
+      color: black; /* black broken heart */
+      opacity: 0.7;
+      pointer-events: none; /* hearts don’t block button clicks */
+    }
+  </style>
+</head>
+<body>
+  <h1>there is no chancess...............</h1>
+  <p>click goback 👇 for forther process</p>
+
+  <!-- Only one button -->
+  <button onclick="goBack()">Back</button>
+
+  <script>
+    function goBack() {
+      window.location.href = "valentinesday.html"; // goes back to Yes/No page
+    }
+    function createBrokenHearts(count) {
+      for (let i = 0; i < count; i++) {
+        const heart = document.createElement("div");
+        heart.className = "broken-heart";
+        heart.textContent = "💔"; // broken heart symbol
+
+        // Random position
+        heart.style.left = Math.random() * window.innerWidth + "px";
+        heart.style.top = Math.random() * window.innerHeight + "px";
+
+        // Random size
+        heart.style.fontSize = (16 + Math.random() * 40) + "px";
+
+        document.body.appendChild(heart);
+      }
+    }
+
+    // Create 50 black broken hearts
+    createBrokenHearts(80);
+    
+
+    
+  </script>
+</body>
+</html>
